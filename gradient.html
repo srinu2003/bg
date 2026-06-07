@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Mesh Gradient Export</title>
+    <style>
+        :root {
+            /* The base background color used in the lab() space */
+            --bg-color: lab(96.52% 0 0);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+        }
+
+        .hero-container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            /* The complex mesh gradient extracted from your site */
+            background-image: 
+                radial-gradient(55% 45% at 10% 20%, lab(39.9667 50.6014 -82.2791 / 0.45) 0%, rgba(0, 0, 0, 0) 60%), 
+                radial-gradient(40% 40% at 60% 10%, lab(43.0287 69.3499 -70.8664 / 0.38) 0%, rgba(0, 0, 0, 0) 55%), 
+                radial-gradient(45% 50% at 35% 70%, lab(38.507 64.2079 -39.3989 / 0.32) 0%, rgba(0, 0, 0, 0) 60%), 
+                radial-gradient(40% 35% at 80% 45%, lab(54.3995 55.5815 85.9041 / 0.3) 0%, rgba(0, 0, 0, 0) 55%), 
+                radial-gradient(35% 30% at 70% 75%, lab(64.705 31.0129 104.219 / 0.25) 0%, rgba(0, 0, 0, 0) 50%), 
+                radial-gradient(50% 40% at 25% 45%, lab(34.6894 52.975 -92.128 / 0.28) 0%, rgba(0, 0, 0, 0) 60%), 
+                radial-gradient(30% 30% at 90% 20%, lab(58.5338 37.799 65.5622 / 0.22) 0%, rgba(0, 0, 0, 0) 50%);
+            background-size: 200% 200%;
+        }
+
+        .hero-bottom-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 256px;
+            z-index: 20;
+            pointer-events: none;
+            /* Linear gradient to blend back into the background color */
+            background-image: linear-gradient(
+                rgba(0, 0, 0, 0) 0%, 
+                lab(96.52 0 0 / 0.05) 15%, 
+                lab(96.52 0 0 / 0.15) 30%, 
+                lab(96.52 0 0 / 0.35) 45%, 
+                lab(96.52 0 0 / 0.6) 60%, 
+                lab(96.52 0 0 / 0.8) 75%, 
+                lab(96.52 0 0 / 0.95) 90%, 
+                var(--bg-color) 100%
+            );
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="hero-container">
+        <div class="hero-bottom-fade"></div>
+    </section>
+</body>
+</html>
